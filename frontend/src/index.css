@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --color-ink: #33222b;
+  --color-muted: #75606a;
+  --color-cream: #fffaf8;
+  --color-line: #f3e8e8;
+  --color-rose: #b54560;
+  --color-rose-dark: #9d3850;
+  --color-rose-soft: #fbe6e6;
+  --color-lilac: #8272ba;
+  --shadow-card: 0 1px 2px rgb(90 40 60 / 0.05), 0 14px 34px -12px rgb(120 60 80 / 0.16);
+  --shadow-button: 0 12px 24px -10px rgb(181 69 96 / 0.6);
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2 {
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-rose);
+  outline-offset: 2px;
+}
+
+@layer components {
+  .btn-primary {
+    @apply flex items-center justify-center gap-2.5 rounded-[14px] bg-linear-to-r from-rose to-[#c2503f] font-semibold text-white shadow-button transition hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  /* The soft sunrise behind the sign-in picture */
+  .dawn-sky {
+    background:
+      radial-gradient(520px 420px at 85% 10%, #ffd9bd, transparent 70%),
+      radial-gradient(560px 520px at 10% 95%, #cfc3ec, transparent 70%),
+      radial-gradient(600px 520px at 90% 90%, #f3a9b1, transparent 72%),
+      #fbd3cd;
+  }
+
+  /* The quieter version behind the app */
+  .dawn-page {
+    background:
+      radial-gradient(700px 420px at 95% 0, #ffe6d6, transparent 70%),
+      radial-gradient(700px 500px at 20% 100%, #efe8f8, transparent 70%),
+      #fdf5f3;
+  }
+
+  .moon {
+    border-radius: 50%;
+    background: radial-gradient(circle at 34% 28%, #fffaf2, #ffe6d2 38%, #f8bfae 74%, #eda3a6);
+  }
+}
